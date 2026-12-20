@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KidsHouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#131313;--card:#1f1f1f;--card2:#272727;--amber:#F5A827;--amber2:#E8961F;--text:#fff;--muted:#666;--dim:#333;--r:16px;--r-sm:11px}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:'Inter',sans-serif;color:var(--text)}
+.tb{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:60px;background:rgba(13,13,13,.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.pills{display:flex;gap:3px;background:rgba(0,0,0,.35);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.07);border-radius:100px;padding:4px}
+.pill{padding:6px 16px;border-radius:100px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s}
+.pill.active{background:var(--card2);color:var(--text);font-weight:600}
+.tbr{display:flex;align-items:center;gap:10px}
+.tbi{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.tbi svg{width:14px;height:14px;color:var(--muted)}
+.up{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:100px;padding:4px 14px 4px 4px}
+.ua{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.un{font-size:12px;font-weight:600}.ur{font-size:9px;color:var(--muted)}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.cdot.ok{background:#4ade80;box-shadow:0 0 8px #4ade80}.cdot.err{background:#f87171}
+.layout{display:grid;grid-template-columns:1fr 340px;height:100vh;padding-top:60px}
+.hero{position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 20% 35%,rgba(185,105,25,.22) 0%,transparent 65%),radial-gradient(ellipse 35% 45% at 68% 55%,rgba(130,65,15,.14) 0%,transparent 55%),radial-gradient(ellipse 70% 60% at 50% 90%,rgba(90,45,8,.18) 0%,transparent 55%),linear-gradient(170deg,#0e0e0e 0%,#120f07 55%,#0e0a04 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);pointer-events:none}
+.o1{width:200px;height:200px;left:7%;top:18%;background:rgba(245,168,39,.09)}
+.o2{width:140px;height:140px;left:52%;top:8%;background:rgba(210,120,30,.07)}
+.o3{width:280px;height:280px;left:28%;bottom:-70px;background:rgba(100,50,10,.12)}
+.hgrid{position:absolute;inset:0;opacity:.022;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:38px 38px}
+.hfade{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,rgba(13,13,13,.97) 0%,rgba(13,13,13,.65) 50%,transparent 100%)}
+.cami{position:absolute;top:76px;left:22px;display:flex;align-items:center;gap:5px}
+.livep{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600}
+.ld{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:bl 1.5s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+.cbtn{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.cbtn.active,.cbtn:hover{background:rgba(245,168,39,.15);border-color:rgba(245,168,39,.4);color:var(--amber)}
+.hcards{position:absolute;bottom:18px;left:18px;right:18px;display:grid;grid-template-columns:265px 1fr;gap:14px}
+.card{background:rgba(19,19,19,.93);backdrop-filter:blur(22px);border-radius:var(--r);padding:18px;border:1px solid rgba(255,255,255,.06)}
+.clbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ctitle{font-size:14px;font-weight:700;margin-bottom:12px}
+.gh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.tog{width:40px;height:22px;border-radius:100px;background:var(--amber);display:flex;align-items:center;padding:2px;cursor:pointer}
+.tk{width:16px;height:16px;border-radius:50%;background:#fff;margin-left:auto;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.gw{display:flex;align-items:flex-end;gap:10px}
+.gr{flex:1;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.grd{display:flex;align-items:center;justify-content:space-between}
+.grl{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.gd{width:7px;height:7px;border-radius:50%}
+.grv{font-size:13px;font-weight:700}
+.gran{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--dim)}
+.ch2{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.cm2{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
+.cm2 span{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
+.pp2{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:500;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:8px}
+.b{flex:1;border-radius:4px 4px 0 0;min-width:8px}
+.b.on{background:linear-gradient(to top,var(--amber2),var(--amber));box-shadow:0 -4px 16px rgba(245,168,39,.25)}
+.b:not(.on){background:rgba(255,255,255,.08)}
+.cinfo{font-size:11px;color:var(--muted);margin-top:5px}
+.cinfo strong{color:var(--amber)}
+.sb{background:#111;border-left:1px solid rgba(255,255,255,.05);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;padding:70px 16px 18px}
+.sb::-webkit-scrollbar{display:none}
+.clk{text-align:center;padding:2px 0}
+.ct{font-size:38px;font-weight:900;letter-spacing:-2px;color:var(--amber)}
+.cd{font-size:10px;color:var(--muted);margin-top:1px}
+.wc{background:var(--card);border-radius:var(--r);padding:16px}
+.wl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.wl svg{width:12px;height:12px;color:var(--amber)}
+.wm{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wt2{font-size:50px;font-weight:800;letter-spacing:-3px;line-height:1}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wd{background:var(--card2);border-radius:var(--r-sm);padding:8px 7px}
+.wdl{font-size:9px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.wdi{font-size:15px;margin-bottom:2px}
+.wdt{font-size:13px;font-weight:700}
+.cc{background:var(--card);border-radius:var(--r);padding:16px}
+.cch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cct{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.ccti{width:24px;height:24px;border-radius:7px;background:rgba(245,168,39,.12);display:flex;align-items:center;justify-content:center}
+.ccti svg{width:12px;height:12px;color:var(--amber)}
+.al{font-size:11px;font-weight:600;color:var(--amber)}
+.cr{display:flex;align-items:center;gap:8px;padding:7px 0}
+.cr:not(:last-child){border-bottom:1px solid rgba(255,255,255,.04)}
+.cth{width:38px;height:28px;border-radius:6px;background:rgba(245,168,39,.08);border:1px solid rgba(245,168,39,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.crn{font-size:12px;font-weight:600;flex:1}
+.crs{font-size:9px;color:var(--muted);margin-top:1px}
+.cs2{font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(245,168,39,.12);color:var(--amber)}
+.pc{background:var(--card);border-radius:var(--r);padding:16px}
+.pch{display:flex;justify-content:space-between;margin-bottom:8px}
+.pct{font-size:13px;font-weight:700}
+.pnum{font-size:42px;font-weight:900;letter-spacing:-2px;color:var(--amber);line-height:1;margin-bottom:10px}
+.prow{display:flex;align-items:center;gap:8px;padding:6px 0}
+.prow:not(:last-child){border-bottom:1px solid rgba(255,255,255,.04)}
+.pav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.pn{font-size:12px;font-weight:600;flex:1}
+.ps2{font-size:9px;color:var(--muted);margin-top:1px}
+.ap{font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;background:rgba(255,255,255,.05);color:var(--muted)}
+.zz{background:var(--card);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;gap:11px}
+.zzi2{width:38px;height:38px;border-radius:10px;flex-shrink:0;background:rgba(245,168,39,.1);border:1px solid rgba(245,168,39,.2);display:flex;align-items:center;justify-content:center}
+.zzi2 svg{width:17px;height:17px;color:var(--amber)}
+.zzip{flex:1}
+.zzn{font-size:12px;font-weight:700}
+.zzs2{font-size:9px;color:var(--muted);margin-top:1px}
+.zzt{display:flex;gap:8px}
+.ztv{font-size:16px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+.ztl{font-size:9px;color:var(--muted)}
+.sc{background:var(--card);border-radius:var(--r);padding:16px}
+.scv{font-size:30px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.scl{font-size:9px;color:var(--muted);margin-top:2px}
+.updb{display:flex;align-items:center;gap:6px;background:rgba(245,168,39,.1);border:1px solid rgba(245,168,39,.18);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:11px;font-weight:600;color:var(--amber)}
+.updb svg{width:13px;height:13px;flex-shrink:0}
+.sr{display:flex;justify-content:space-between;font-size:10px;margin-top:7px}
+.sr .k{color:var(--muted)}.sr .v{font-weight:600}
+.errb{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);border-radius:100px;padding:8px 20px;font-size:12px;color:#fca5a5;display:none;z-index:999;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="errb" id="eb"></div>
+<header class="tb">
+  <div class="brand">KidsHouse</div>
+  <nav class="pills">
+    <div class="pill active">Przegląd</div>
+    <div class="pill">Kamery</div>
+    <div class="pill">Sieć</div>
+    <div class="pill">System</div>
+  </nav>
+  <div class="tbr">
+    <div class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+    <div class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+    <div class="cdot" id="cdot"></div>
+    <div class="up"><div class="ua">M</div><div><div class="un">Marcin</div><div class="ur">System Admin</div></div></div>
+  </div>
+</header>
+<div class="layout">
+  <div class="hero">
+    <div class="hbg"></div>
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="hgrid"></div><div class="hfade"></div>
+    <div class="cami">
+      <div class="livep"><span class="ld"></span>LIVE</div>
+      <div class="cbtn active" onclick="swc(this)">Podjazd</div>
+      <div class="cbtn" onclick="swc(this)">Ogród</div>
+      <div class="cbtn" onclick="swc(this)">Taras</div>
+      <div class="cbtn" onclick="swc(this)">Drzwi</div>
+    </div>
+    <div class="hcards">
+      <div class="card">
+        <div class="gh">
+          <div><div class="clbl">Frigate AI</div><div class="ctitle">Detekcja obiektów</div></div>
+          <div class="tog"><div class="tk"></div></div>
+        </div>
+        <div class="gw">
+          <svg width="148" height="90" viewBox="0 0 148 90">
+            <path d="M10 86 A68 68 0 0 1 138 86" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8" stroke-linecap="round"/>
+            <path id="garc" d="M10 86 A68 68 0 0 1 138 86" fill="none" stroke="#F5A827" stroke-width="8" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="210" opacity="0.4"/>
+            <text x="74" y="58" text-anchor="middle" fill="#fff" font-size="24" font-weight="900" font-family="Inter" id="gtxt">0</text>
+            <text x="74" y="74" text-anchor="middle" fill="#666" font-size="9" font-family="Inter" font-weight="600">detekcji</text>
+          </svg>
+          <div class="gr">
+            <div class="grd"><div class="grl"><span class="gd" style="background:#60a5fa"></span>Osoby</div><div class="grv" id="cnt-p">0</div></div>
+            <div class="grd"><div class="grl"><span class="gd" style="background:#F5A827"></span>Psy</div><div class="grv" id="cnt-d">0</div></div>
+            <div class="grd"><div class="grl"><span class="gd" style="background:#a78bfa"></span>Koty</div><div class="grv" id="cnt-c">0</div></div>
+          </div>
+        </div>
+        <div class="gran"><span>0</span><span style="color:var(--amber);font-size:10px;font-weight:600">&#9679; Bezpiecznie</span><span>10+</span></div>
+      </div>
+      <div class="card">
+        <div class="ch2">
+          <div>
+            <div class="clbl">Internet &middot; Speedtest</div>
+            <div class="cm2" id="dl">&#8212;<span>Mb/s &#8595;</span></div>
+            <div class="cinfo">Upload: <strong id="ul">&#8212;</strong> Mb/s &nbsp;&middot;&nbsp; Ping: <strong id="pi" style="color:#fff">&#8212;</strong> ms</div>
+          </div>
+          <div class="pp2">24h</div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="sb">
+    <div class="clk"><div class="ct" id="clk">--:--</div><div class="cd" id="cld">&#322;adowanie&hellip;</div></div>
+    <div class="wc">
+      <div class="wl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Polska &middot; Dom</div>
+      <div class="wm"><div class="wt2" id="wico">&#127783;&#65039;</div><div style="text-align:right"><div style="font-size:12px;color:var(--muted)" id="wlbl">Deszczowo</div><div style="font-size:9px;color:var(--dim);margin-top:2px">teraz</div></div></div>
+      <div class="wg">
+        <div class="wd"><div class="wdl">Sob</div><div class="wdi">&#127783;&#65039;</div><div class="wdt">+3&deg;</div></div>
+        <div class="wd"><div class="wdl">Nie</div><div class="wdi">&#9925;</div><div class="wdt">+5&deg;</div></div>
+        <div class="wd"><div class="wdl">Pon</div><div class="wdi">&#127782;&#65039;</div><div class="wdt">+4&deg;</div></div>
+        <div class="wd"><div class="wdl">Wt</div><div class="wdi">&#10052;&#65039;</div><div class="wdt">+1&deg;</div></div>
+        <div class="wd"><div class="wdl">&#346;r</div><div class="wdi">&#127784;&#65039;</div><div class="wdt">+2&deg;</div></div>
+        <div class="wd"><div class="wdl">Czw</div><div class="wdi">&#9925;</div><div class="wdt">+6&deg;</div></div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cch"><div class="cct"><div class="ccti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>Kamery Frigate</div><div class="al">4 live</div></div>
+      <div class="cr"><div class="cth">&#128247;</div><div><div class="crn">Podjazd</div><div class="crs" id="st-p">Detect ON &middot; Snap ON</div></div><div class="cs2">&#9679; Live</div></div>
+      <div class="cr"><div class="cth">&#128247;</div><div><div class="crn">Ogr&oacute;d</div><div class="crs" id="st-o">Detect ON &middot; Motion ON</div></div><div class="cs2">&#9679; Live</div></div>
+      <div class="cr"><div class="cth">&#128247;</div><div><div class="crn">Taras</div><div class="crs" id="st-t">Detect ON &middot; Snap ON</div></div><div class="cs2">&#9679; Live</div></div>
+      <div class="cr"><div class="cth">&#128247;</div><div><div class="crn">Drzwi</div><div class="crs" id="st-d">Detect ON &middot; Snap ON</div></div><div class="cs2">&#9679; Live</div></div>
+    </div>
+    <div class="pc">
+      <div class="pch"><div class="pct">Obecno&#347;&#263;</div><div class="al" id="plbl">w domu</div></div>
+      <div class="pnum" id="pnum">0</div>
+      <div class="prow"><div class="pav" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">M</div><div><div class="pn">Marcin</div><div class="ps2" id="mst">nieznana lokalizacja</div></div><div class="ap" id="mpill">Away</div></div>
+      <div class="prow"><div class="pav" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">M</div><div><div class="pn">Magda</div><div class="ps2" id="gst">nieznana lokalizacja</div></div><div class="ap" id="gpill">Away</div></div>
+    </div>
+    <div class="zz">
+      <div class="zzi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg></div>
+      <div class="zzip"><div class="zzn">SLZB-06Mg24U</div><div class="zzs2">Coordinator &middot; <span id="zcn">WiFi</span> &middot; ZHA</div></div>
+      <div class="zzt"><div style="text-align:right"><div class="ztv" id="tc">50&deg;</div><div class="ztl">Core</div></div><div style="text-align:right"><div class="ztv" id="tz">49&deg;</div><div class="ztl">Zigbee</div></div></div>
+    </div>
+    <div class="sc">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="scv" id="hav">&#8212;</div><div class="scl">Home Assistant Core</div></div></div>
+      <div class="updb" id="updb" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg><span id="updt">Aktualizacja dost&#281;pna</span></div>
+      <div class="sr"><span class="k">Encji</span><span class="v" id="enc">&#8212;</span></div>
+      <div class="sr"><span class="k">Strefa</span><span class="v">Europe/Warsaw</span></div>
+      <div class="sr"><span class="k">IP</span><span class="v" id="eip" style="font-size:9px;color:var(--muted)">&#8212;</span></div>
+    </div>
+  </aside>
+</div>
+<script>
+function getToken(){try{const r=window.parent.localStorage.getItem('hassTokens');if(r){const d=JSON.parse(r);if(d&&d.access_token)return d.access_token;}}catch(e){}try{const r=localStorage.getItem('hassTokens');if(r){const d=JSON.parse(r);if(d&&d.access_token)return d.access_token;}}catch(e){}return null;}
+const HA=window.location.origin;let TOKEN=getToken();
+const EB=document.getElementById('eb');const DOT=document.getElementById('cdot');
+function tick(){const n=new Date();document.getElementById('clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const D=['Niedziela','Poniedzia\u0142ek','Wtorek','\u015aroda','Czwartek','Pi\u0105tek','Sobota'];const M=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','wrze\u015bnia','pa\u017adziernika','listopada','grudnia'];document.getElementById('cld').textContent=D[n.getDay()]+', '+n.getDate()+' '+M[n.getMonth()]+' '+n.getFullYear();}
+tick();setInterval(tick,10000);
+(function(){const v=[4,6,5,8,7,10,12,9,14,18,17,16,15,13,11,8,7,12,18,17,15,14];const m=Math.max(...v),ai=18;const w=document.getElementById('bars');v.forEach((x,i)=>{const b=document.createElement('div');b.className='b'+(i===ai?' on':'');b.style.height=Math.round(x/m*100)+'%';w.appendChild(b);});})();
+function swc(el){document.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+document.querySelectorAll('.pill').forEach(p=>{p.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));p.classList.add('active');});});
+async function fetchData(){
+  if(!TOKEN){TOKEN=getToken();if(!TOKEN){DOT.className='cdot err';EB.style.display='block';EB.textContent='\u26a0\ufe0f Otw\u00f3rz stron\u0119 z dashboardu HA (brak tokenu)';return;}}
+  try{
+    const r=await fetch(HA+'/api/states',{headers:{'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'}});
+    if(r.status===401){DOT.className='cdot err';EB.style.display='block';EB.textContent='\u26a0\ufe0f Token wygas\u0142 \u2014 od\u015bwied\u017c stron\u0119 HA';return;}
+    if(!r.ok)throw new Error(r.status);
+    const s=await r.json();DOT.className='cdot ok';EB.style.display='none';upd(s);
+  }catch(e){DOT.className='cdot err';EB.style.display='block';EB.textContent='\u26a0\ufe0f B\u0142\u0105d API: '+e.message;}
+}
+function g(s,id){return s.find(x=>x.entity_id===id);}
+function gs(s,id,def=''){const x=g(s,id);return x?x.state:def;}
+function ga(s,id,a,def=''){const x=g(s,id);return x?(x.attributes[a]??def):def;}
+function upd(s){
+  const p=parseInt(gs(s,'sensor.aktywna_person_active_count','0')||0);
+  const d=parseInt(gs(s,'sensor.aktywna_dog_active_count','0')||0);
+  const c=parseInt(gs(s,'sensor.aktywna_cat_active_count','0')||0);
+  const tot=p+d+c;
+  document.getElementById('cnt-p').textContent=p;
+  document.getElementById('cnt-d').textContent=d;
+  document.getElementById('cnt-c').textContent=c;
+  document.getElementById('gtxt').textContent=tot;
+  const arc=document.getElementById('garc');
+  arc.setAttribute('stroke-dashoffset',Math.max(0,214-Math.min(tot/10,1)*214).toFixed(0));
+  arc.style.opacity=tot>0?'1':'0.4';
+  const dl=parseFloat(gs(s,'sensor.speedtest_download','0'));
+  if(dl>0){
+    const dlEl=document.getElementById('dl');
+    dlEl.childNodes[0].textContent=dl.toFixed(2);
+    document.getElementById('ul').textContent=parseFloat(gs(s,'sensor.speedtest_upload','0')).toFixed(1);
+    document.getElementById('pi').textContent=Math.round(parseFloat(gs(s,'sensor.speedtest_ping','0')));
+  }
+  const tc=parseFloat(gs(s,'sensor.slzb_06mg24u_core_chip_temp','0'));
+  const tz2=parseFloat(gs(s,'sensor.slzb_06mg24u_zigbee_chip_temp','0'));
+  if(tc>0)document.getElementById('tc').textContent=tc.toFixed(0)+'\u00b0';
+  if(tz2>0)document.getElementById('tz').textContent=tz2.toFixed(0)+'\u00b0';
+  document.getElementById('zcn').textContent=gs(s,'sensor.slzb_06mg24u_connection_mode','wifi').toUpperCase();
+  const ver=ga(s,'update.home_assistant_core_update','installed_version','\u2014');
+  const lat=ga(s,'update.home_assistant_core_update','latest_version','');
+  document.getElementById('hav').textContent=ver;
+  const updOn=gs(s,'update.home_assistant_core_update','off')==='on';
+  document.getElementById('updb').style.display=updOn?'flex':'none';
+  if(updOn)document.getElementById('updt').textContent='\u2192 '+lat+' dost\u0119pna';
+  document.getElementById('eip').textContent=gs(s,'sensor.orange_funbox_6_external_ip','\u2014');
+  document.getElementById('enc').textContent=s.length;
+  function camSt(pfx){
+    const det=gs(s,'switch.'+pfx+'_detect','off')==='on';
+    const snap=gs(s,'switch.'+pfx+'_snapshots','off')==='on';
+    return'Detect '+(det?'ON':'OFF')+' \u00b7 '+(snap?'Snap ON':'Snap OFF');
+  }
+  document.getElementById('st-p').textContent=camSt('podjazd');
+  document.getElementById('st-o').textContent=camSt('ogrod');
+  document.getElementById('st-t').textContent=camSt('taras');
+  document.getElementById('st-d').textContent=camSt('drzwi');
+  const wx=gs(s,'weather.dom','');
+  const im={rainy:'\ud83c\udf27\ufe0f',cloudy:'\u2601\ufe0f',partlycloudy:'\u26c5',sunny:'\u2600\ufe0f','clear-night':'\ud83c\udf19',snowy:'\u2744\ufe0f','snowy-rainy':'\ud83c\udf28\ufe0f',pouring:'\u26c8\ufe0f',windy:'\ud83d\udca8',fog:'\ud83c\udf2b\ufe0f'};
+  const lb={rainy:'Deszczowo',cloudy:'Pochmurno',partlycloudy:'Cz\u0119\u015bciowe zach.',sunny:'S\u0142onecznie','clear-night':'Pogodna noc',snowy:'\u015anieg','snowy-rainy':'\u015anieg z deszczem',pouring:'Burza',windy:'Wietrznie',fog:'Mg\u0142a'};
+  document.getElementById('wico').textContent=im[wx]||'\ud83c\udfe0';
+  document.getElementById('wlbl').textContent=lb[wx]||wx||'\u2014';
+}
+fetchData();setInterval(fetchData,30000);
+</script>
+</body>
+</html>
